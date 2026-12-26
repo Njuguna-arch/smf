@@ -845,22 +845,45 @@ const AdminFees = () => {
                                   />
                                 </TableCell>
                                 <TableCell align="right">
-                                  <Button
-                                    size="small"
-                                    variant="contained"
-                                    onClick={() => openCollectView(s.studentId, "tuition")}
-                                    sx={{
-                                      borderRadius: 5,
-                                      px: 2.5,
-                                      py: 0.6,
-                                      fontWeight: 700,
-                                      bgcolor: "#f97316",
-                                      boxShadow: "0 2px 8px rgba(249,115,22,0.3)",
-                                      "&:hover": { bgcolor: "#ea580c" },
-                                    }}
-                                  >
-                                    Collect
-                                  </Button>
+                                  {s.status === "Paid" || Number(s.pending || 0) <= 0 ? (
+                                    <Button
+                                      size="small"
+                                      variant="outlined"
+                                      onClick={() => openCollectView(s.studentId, "tuition")}
+                                      sx={{
+                                        borderRadius: 5,
+                                        px: 2.5,
+                                        py: 0.55,
+                                        fontWeight: 700,
+                                        borderColor: "#86efac",
+                                        color: "#15803d",
+                                        bgcolor: "#f0fdf4",
+                                        "&:hover": {
+                                          borderColor: "#16a34a",
+                                          bgcolor: "#dcfce7",
+                                        },
+                                      }}
+                                    >
+                                      View
+                                    </Button>
+                                  ) : (
+                                    <Button
+                                      size="small"
+                                      variant="contained"
+                                      onClick={() => openCollectView(s.studentId, "tuition")}
+                                      sx={{
+                                        borderRadius: 5,
+                                        px: 2.5,
+                                        py: 0.6,
+                                        fontWeight: 700,
+                                        bgcolor: "#f97316",
+                                        boxShadow: "0 2px 8px rgba(249,115,22,0.3)",
+                                        "&:hover": { bgcolor: "#ea580c" },
+                                      }}
+                                    >
+                                      Collect
+                                    </Button>
+                                  )}
                                 </TableCell>
                               </TableRow>
                             );

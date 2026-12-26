@@ -455,21 +455,44 @@ const OptionalServiceTab = ({
                         />
                       </TableCell>
                       <TableCell align="right" sx={{ whiteSpace: "nowrap" }}>
-                        <Button
-                          size="small"
-                          variant="contained"
-                          onClick={() => onCollect(s.studentId, service)}
-                          sx={{
-                            borderRadius: 5,
-                            fontWeight: 700,
-                            px: 2,
-                            mr: 0.5,
-                            bgcolor: "#f97316",
-                            "&:hover": { bgcolor: "#ea580c" },
-                          }}
-                        >
-                          Collect
-                        </Button>
+                        {status === "Paid" || Number(s[pendingKey] || 0) <= 0 ? (
+                          <Button
+                            size="small"
+                            variant="outlined"
+                            onClick={() => onCollect(s.studentId, service)}
+                            sx={{
+                              borderRadius: 5,
+                              fontWeight: 700,
+                              px: 2,
+                              mr: 0.5,
+                              borderColor: "#86efac",
+                              color: "#15803d",
+                              bgcolor: "#f0fdf4",
+                              "&:hover": {
+                                borderColor: "#16a34a",
+                                bgcolor: "#dcfce7",
+                              },
+                            }}
+                          >
+                            View
+                          </Button>
+                        ) : (
+                          <Button
+                            size="small"
+                            variant="contained"
+                            onClick={() => onCollect(s.studentId, service)}
+                            sx={{
+                              borderRadius: 5,
+                              fontWeight: 700,
+                              px: 2,
+                              mr: 0.5,
+                              bgcolor: "#f97316",
+                              "&:hover": { bgcolor: "#ea580c" },
+                            }}
+                          >
+                            Collect
+                          </Button>
+                        )}
                         <Tooltip title="Remove from list">
                           <IconButton size="small" color="error" onClick={() => handleRemove(s)}>
                             <RemoveCircleOutlineIcon fontSize="small" />

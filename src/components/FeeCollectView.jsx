@@ -324,21 +324,43 @@ const FeeCollectView = ({
                       />
                     </TableCell>
                     <TableCell align="right">
-                      <Button
-                        size="small"
-                        variant={isSelected ? "contained" : "outlined"}
-                        onClick={() => handleSelectItem(item)}
-                        sx={{
-                          borderRadius: 5,
-                          fontWeight: 700,
-                          px: 2,
-                          ...(isSelected
-                            ? { bgcolor: "#ea580c", "&:hover": { bgcolor: "#c2410c" } }
-                            : { borderColor: "#fdba74", color: "#ea580c" }),
-                        }}
-                      >
-                        {isSelected ? "Selected" : "Collect"}
-                      </Button>
+                      {item.status === "Paid" || Number(item.pending || 0) <= 0 ? (
+                        <Button
+                          size="small"
+                          variant="outlined"
+                          onClick={() => handleSelectItem(item)}
+                          sx={{
+                            borderRadius: 5,
+                            fontWeight: 700,
+                            px: 2,
+                            borderColor: "#86efac",
+                            color: "#15803d",
+                            bgcolor: isSelected ? "#dcfce7" : "#f0fdf4",
+                            "&:hover": {
+                              borderColor: "#16a34a",
+                              bgcolor: "#dcfce7",
+                            },
+                          }}
+                        >
+                          View
+                        </Button>
+                      ) : (
+                        <Button
+                          size="small"
+                          variant={isSelected ? "contained" : "outlined"}
+                          onClick={() => handleSelectItem(item)}
+                          sx={{
+                            borderRadius: 5,
+                            fontWeight: 700,
+                            px: 2,
+                            ...(isSelected
+                              ? { bgcolor: "#ea580c", "&:hover": { bgcolor: "#c2410c" } }
+                              : { borderColor: "#fdba74", color: "#ea580c" }),
+                          }}
+                        >
+                          {isSelected ? "Selected" : "Collect"}
+                        </Button>
+                      )}
                     </TableCell>
                   </TableRow>
                 );
