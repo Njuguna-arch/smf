@@ -19,6 +19,7 @@ import StudentExamResults from "./pages/StudentExamResults";
 import StudentQuizzesPage from "./pages/StudentQuizzesPage";
 import StudentAnnouncements from "./pages/StudentAnnouncements";
 import StudentAttendance from "./pages/StudentAttendance";
+import StudentFees from "./pages/StudentFees";
 
 import TeacherDashboard from "./pages/TeacherDashboard";
 import TeacherExamResults from "./pages/TeacherExamResults";
@@ -28,6 +29,7 @@ import TeacherAttendance from "./pages/TeacherAttendance";
 // Admin Pages
 import AdminDashboard from "./pages/AdminDashboard";
 import AdminAttendance from "./pages/AdminAttendance";
+import AdminFees from "./pages/AdminFees";
 import ManageStudents from "./pages/ManageStudents";
 import ManageStaff from "./pages/ManageStaff";
 import Announcements from "./pages/Announcements";
@@ -105,6 +107,14 @@ function App() {
               element={
                 <ProtectedRoute allowedRoles={["student"]}>
                   <StudentAttendance />
+                </ProtectedRoute>
+              }
+            />
+            <Route
+              path="fees"
+              element={
+                <ProtectedRoute allowedRoles={["student"]}>
+                  <StudentFees />
                 </ProtectedRoute>
               }
             />
@@ -186,6 +196,14 @@ function App() {
               element={
                 <ProtectedRoute allowedRoles={["admin"]}>
                   <AdminAttendance />
+                </ProtectedRoute>
+              }
+            />
+            <Route
+              path="fees"
+              element={
+                <ProtectedRoute allowedRoles={["admin"]}>
+                  <AdminFees />
                 </ProtectedRoute>
               }
             />

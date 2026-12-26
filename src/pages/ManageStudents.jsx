@@ -53,6 +53,9 @@ import { UserContext } from "../context/UserContext";
 import { getPhotoUrl, DEFAULT_AVATAR } from "../config";
 
 const DEFAULT_GRADES = [
+  "Play Group",
+  "PP 1",
+  "PP 2",
   "Grade 1",
   "Grade 2",
   "Grade 3",
@@ -79,8 +82,25 @@ const EMPTY_FORM = {
 const normalizeGrade = (raw = "") => {
   const trimmed = String(raw || "").replace(/\s+/g, " ").trim();
   if (!trimmed) return "";
+  const lower = trimmed.toLowerCase();
+  if (lower === "play group" || lower === "playgroup" || lower === "pg") {
+    return "Play Group";
+  }
+  if (/^pp\s*1$/i.test(trimmed)) return "PP 1";
+  if (/^pp\s*2$/i.test(trimmed)) return "PP 2";
   const clean = trimmed.replace(/^grade\s*/i, "").trim();
   return clean ? `Grade ${clean}` : "";
+};
+
+const getGradeSortOrder = (grade = "") => {
+  const lower = String(grade || "").toLowerCase();
+  if (lower === "play group") return 0;
+  if (lower === "pp 1") return 1;
+  if (lower === "pp 2") return 2;
+  if (lower === "unassigned") return 9999;
+  const match = lower.match(/\d+/);
+  if (match) return 10 + parseInt(match[0], 10);
+  return 500;
 };
 
 const formatDateInput = (value) => {
@@ -158,9 +178,9 @@ const ManageStudents = () => {
       if (norm) set.add(norm);
     });
     return Array.from(set).sort((a, b) => {
-      const na = parseInt(a.match(/\d+/)?.[0] || "999", 10);
-      const nb = parseInt(b.match(/\d+/)?.[0] || "999", 10);
-      if (na !== nb) return na - nb;
+      const oa = getGradeSortOrder(a);
+      const ob = getGradeSortOrder(b);
+      if (oa !== ob) return oa - ob;
       return a.localeCompare(b, undefined, { numeric: true });
     });
   }, [students]);
@@ -182,11 +202,9 @@ const ManageStudents = () => {
     const byGrade = Array.from(byGradeMap.entries())
       .map(([grade, count]) => ({ grade, count }))
       .sort((a, b) => {
-        if (a.grade === "Unassigned") return 1;
-        if (b.grade === "Unassigned") return -1;
-        const na = parseInt(a.grade.match(/\d+/)?.[0] || "999", 10);
-        const nb = parseInt(b.grade.match(/\d+/)?.[0] || "999", 10);
-        if (na !== nb) return na - nb;
+        const oa = getGradeSortOrder(a.grade);
+        const ob = getGradeSortOrder(b.grade);
+        if (oa !== ob) return oa - ob;
         return a.grade.localeCompare(b.grade, undefined, { numeric: true });
       });
 

@@ -53,6 +53,9 @@ import { UserContext } from "../context/UserContext";
 import { getPhotoUrl, DEFAULT_AVATAR } from "../config";
 
 const DEFAULT_GRADES = [
+  "Play Group",
+  "PP 1",
+  "PP 2",
   "Grade 1",
   "Grade 2",
   "Grade 3",
@@ -173,10 +176,18 @@ const ManageStaff = () => {
         set.add(s.classTeacher.trim());
       }
     });
+    const getOrder = (g = "") => {
+      const lower = String(g || "").toLowerCase();
+      if (lower === "play group" || lower === "playgroup") return 0;
+      if (/^pp\s*1$/i.test(g)) return 1;
+      if (/^pp\s*2$/i.test(g)) return 2;
+      const m = lower.match(/\d+/);
+      return m ? 10 + parseInt(m[0], 10) : 500;
+    };
     return Array.from(set).sort((a, b) => {
-      const na = parseInt(a.match(/\d+/)?.[0] || "999", 10);
-      const nb = parseInt(b.match(/\d+/)?.[0] || "999", 10);
-      if (na !== nb) return na - nb;
+      const oa = getOrder(a);
+      const ob = getOrder(b);
+      if (oa !== ob) return oa - ob;
       return a.localeCompare(b, undefined, { numeric: true });
     });
   }, [staff]);

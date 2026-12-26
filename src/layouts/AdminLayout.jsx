@@ -55,6 +55,17 @@ const AdminLayout = () => {
             </li>
             <li style={{ marginBottom: "0.5rem" }}>
               <NavLink
+                to="/admin/fees"
+                style={({ isActive }) => ({
+                  ...linkStyle,
+                  ...(isActive ? activeStyle : {}),
+                })}
+              >
+                Fee Management
+              </NavLink>
+            </li>
+            <li style={{ marginBottom: "0.5rem" }}>
+              <NavLink
                 to="/admin/students"
                 style={({ isActive }) => ({
                   ...linkStyle,
