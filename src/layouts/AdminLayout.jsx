@@ -55,13 +55,24 @@ const AdminLayout = () => {
             </li>
             <li style={{ marginBottom: "0.5rem" }}>
               <NavLink
-                to="/admin/users"
+                to="/admin/students"
                 style={({ isActive }) => ({
                   ...linkStyle,
                   ...(isActive ? activeStyle : {}),
                 })}
               >
-                Manage Users
+                Students
+              </NavLink>
+            </li>
+            <li style={{ marginBottom: "0.5rem" }}>
+              <NavLink
+                to="/admin/staff"
+                style={({ isActive }) => ({
+                  ...linkStyle,
+                  ...(isActive ? activeStyle : {}),
+                })}
+              >
+                Teachers &amp; Admins
               </NavLink>
             </li>
             <li style={{ marginBottom: "0.5rem" }}>

@@ -28,7 +28,8 @@ import TeacherAttendance from "./pages/TeacherAttendance";
 // Admin Pages
 import AdminDashboard from "./pages/AdminDashboard";
 import AdminAttendance from "./pages/AdminAttendance";
-import ManageUsers from "./pages/ManageUsers";
+import ManageStudents from "./pages/ManageStudents";
+import ManageStaff from "./pages/ManageStaff";
 import Announcements from "./pages/Announcements";
 import Sentbox from "./pages/Sentbox";
 
@@ -189,12 +190,24 @@ function App() {
               }
             />
             <Route
-              path="users"
+              path="students"
               element={
                 <ProtectedRoute allowedRoles={["admin"]}>
-                  <ManageUsers />
+                  <ManageStudents />
                 </ProtectedRoute>
               }
+            />
+            <Route
+              path="staff"
+              element={
+                <ProtectedRoute allowedRoles={["admin"]}>
+                  <ManageStaff />
+                </ProtectedRoute>
+              }
+            />
+            <Route
+              path="users"
+              element={<Navigate to="/admin/students" replace />}
             />
             <Route
               path="announcements"

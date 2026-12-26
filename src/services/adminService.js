@@ -53,6 +53,11 @@ export const addUser = async (userData) => {
   return res.data;
 };
 
+export const updateUser = async (id, userData) => {
+  const res = await api.put(`/admin/users/${id}`, userData);
+  return res.data;
+};
+
 export const deleteUser = async (id) => {
   const res = await api.delete(`/admin/users/${id}`);
   return res.data;
