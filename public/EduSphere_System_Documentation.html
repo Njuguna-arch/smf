@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>EduSphere — Complete System Documentation (Liskan Joy Academy)</title>
+  <style>
+    :root {
+      --primary: #2e7d32;
+      --primary-dark: #1b5e20;
+      --primary-light: #e8f5e9;
+      --text: #1f2937;
+      --text-muted: #6b7280;
+      --bg: #f9fafb;
+      --card-bg: #ffffff;
+      --border: #e5e7eb;
+      --code-bg: #1e293b;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      color: var(--text);
+      background-color: var(--bg);
+      line-height: 1.6;
+    }
+    .layout {
+      display: flex;
+      min-height: 100vh;
+    }
+    aside {
+      width: 280px;
+      background-color: #111827;
+      color: #fff;
+      padding: 30px 20px;
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      overflow-y: auto;
+      flex-shrink: 0;
+    }
+    aside h2 {
+      font-size: 1.2rem;
+      color: #4ade80;
+      margin-bottom: 5px;
+    }
+    aside p {
+      font-size: 0.8rem;
+      color: #9ca3af;
+      margin-bottom: 25px;
+    }
+    aside nav a {
+      display: block;
+      color: #d1d5db;
+      text-decoration: none;
+      padding: 8px 12px;
+      border-radius: 6px;
+      font-size: 0.88rem;
+      margin-bottom: 6px;
+      transition: background 0.2s, color 0.2s;
+    }
+    aside nav a:hover {
+      background-color: #1f2937;
+      color: #fff;
+    }
+    .print-btn {
+      display: block;
+      width: 100%;
+      margin-top: 25px;
+      padding: 10px;
+      background-color: var(--primary);
+      color: #fff;
+      border: none;
+      border-radius: 6px;
+      font-weight: bold;
+      cursor: pointer;
+      text-align: center;
+    }
+    .print-btn:hover { background-color: var(--primary-dark); }
+    main {
+      flex: 1;
+      padding: 40px 60px;
+      max-width: 1000px;
+    }
+    .hero {
+      background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+      color: #fff;
+      padding: 35px 40px;
+      border-radius: 12px;
+      margin-bottom: 40px;
+      box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+    }
+    .hero h1 { font-size: 2.2rem; margin-bottom: 6px; }
+    .hero h3 { font-size: 1.2rem; font-weight: 400; opacity: 0.9; margin-bottom: 12px; }
+    .hero p { font-size: 0.95rem; opacity: 0.85; max-width: 750px; }
+    section {
+      background: var(--card-bg);
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      padding: 30px;
+      margin-bottom: 35px;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+    }
+    h2.section-title {
+      font-size: 1.4rem;
+      color: var(--primary);
+      border-bottom: 2px solid var(--primary-light);
+      padding-bottom: 10px;
+      margin-bottom: 20px;
+    }
+    h3 {
+      font-size: 1.1rem;
+      color: #111827;
+      margin: 20px 0 10px 0;
+    }
+    p { margin-bottom: 14px; font-size: 0.95rem; }
+    ul { margin: 0 0 20px 20px; font-size: 0.95rem; }
+    li { margin-bottom: 6px; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 20px 0;
+      font-size: 0.88rem;
+    }
+    th, td {
+      padding: 10px 14px;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+    }
+    th {
+      background-color: var(--primary);
+      color: #fff;
+      font-weight: 600;
+    }
+    tr:nth-child(even) { background-color: #f9fafb; }
+    pre {
+      background-color: var(--code-bg);
+      color: #f8fafc;
+      padding: 16px;
+      border-radius: 8px;
+      overflow-x: auto;
+      font-family: Consolas, Monaco, "Courier New", monospace;
+      font-size: 0.85rem;
+      margin: 15px 0 20px 0;
+      line-height: 1.5;
+    }
+    code {
+      font-family: Consolas, Monaco, "Courier New", monospace;
+      background: #f1f5f9;
+      color: #0f172a;
+      padding: 2px 6px;
+      border-radius: 4px;
+      font-size: 0.88rem;
+    }
+    pre code {
+      background: transparent;
+      color: inherit;
+      padding: 0;
+    }
+    .badge {
+      display: inline-block;
+      padding: 3px 8px;
+      border-radius: 4px;
+      font-size: 0.75rem;
+      font-weight: bold;
+    }
+    .badge-get { background: #dbeafe; color: #1e40af; }
+    .badge-post { background: #dcfce7; color: #166534; }
+    .alert-box {
+      background-color: var(--primary-light);
+      border-left: 4px solid var(--primary);
+      padding: 14px 18px;
+      border-radius: 4px;
+      margin: 20px 0;
+      font-size: 0.92rem;
+    }
+    @media print {
+      aside { display: none; }
+      main { padding: 0; max-width: 100%; }
+      section { box-shadow: none; border: 1px solid #ccc; page-break-inside: avoid; }
+      body { background: #fff; }
+    }
+  </style>
+</head>
+<body>
+  <div class="layout">
+    <aside>
+      <h2>EduSphere</h2>
+      <p>Liskan Joy Academy Manual</p>
+      <nav>
+        <a href="#overview">1. System Overview</a>
+        <a href="#architecture">2. Architecture & Tech Stack</a>
+        <a href="#models">3. Data Models & Schemas</a>
+        <a href="#grading">4. CBC Grading & Ranking</a>
+        <a href="#api">5. REST API Reference</a>
+        <a href="#pdf">6. PDF Report Card Engine</a>
+        <a href="#frontend">7. Frontend SPA & Portals</a>
+        <a href="#deployment">8. Setup & Deployment</a>
+      </nav>
+      <button class="print-btn" onclick="window.print()">🖨️ Print / Save as PDF</button>
+    </aside>
+
+    <main>
+      <div class="hero">
+        <h1>EduSphere School Management System</h1>
+        <h3>Official System Documentation — Liskan Joy Academy</h3>
+        <p>A comprehensive technical and operational reference manual covering frontend architecture, backend REST APIs, MongoDB database schemas, CBC grading calculations, class ranking, and multi-tier PDF generation.</p>
+      </div>
+
+      <section id="overview">
+        <h2 class="section-title">1. System Overview & Executive Summary</h2>
+        <p><strong>EduSphere</strong> is an integrated School Management Platform tailored for the Kenyan Competency-Based Curriculum (CBC) framework. The system manages student academic journeys, assessments, attendance/discipline incidents, parental communications via bulk SMS, learning video libraries, and official term report card delivery.</p>
+        <div class="alert-box">
+          <strong>Key Institutional Context:</strong> Deployed for <strong>Liskan Joy Academy</strong> (Githunguri, Kenya). Produces verified academic report cards bearing official institution branding, verified student names, and stream-wide class position metrics.
+        </div>
+        <ul>
+          <li><strong>Multi-Role Portals:</strong> Segmented experiences for Students, Class Teachers, School Administrators, and SuperAdmins.</li>
+          <li><strong>Native CBC Assessment:</strong> Automatic conversion of percentages into CBE grading levels (EE1 to BE2) and 8-point rubric scales.</li>
+          <li><strong>Class Position & Ranking:</strong> Dynamic real-time calculation of pupil positions evaluated across all class peers for that exam session.</li>
+          <li><strong>Carrier SMS Gateway:</strong> Direct integration with Celcom Africa SMS API under Sender ID <code>LISKANJOY</code>.</li>
+        </ul>
+      </section>
+
+      <section id="architecture">
+        <h2 class="section-title">2. Architecture & Technology Stack</h2>
+        <p>The system follows a modern decoupled architecture:</p>
+        <table>
+          <thead>
+            <tr>
+              <th>Layer</th>
+              <th>Technologies</th>
+              <th>Purpose</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Frontend SPA</strong></td>
+              <td>React 19, React Router v7, Material-UI, Recharts</td>
+              <td>Interactive dashboard views, charts, and client-side fail-safe PDF generation.</td>
+            </tr>
+            <tr>
+              <td><strong>Frontend Build Tool</strong></td>
+              <td>Vite 7.2 (Rolldown engine)</td>
+              <td>High-performance HMR and production minification.</td>
+            </tr>
+            <tr>
+              <td><strong>Backend Server</strong></td>
+              <td>Node.js (ESM), Express 5</td>
+              <td>RESTful API routing, JWT role security, CSV spreadsheet parsing, and PDFKit streaming.</td>
+            </tr>
+            <tr>
+              <td><strong>Database</strong></td>
+              <td>MongoDB Atlas, Mongoose 9</td>
+              <td>Persistent document storage, schema validation, and aggregation pipelines.</td>
+            </tr>
+            <tr>
+              <td><strong>SMS Gateway</strong></td>
+              <td>Celcom Africa SMS REST API</td>
+              <td>Bulk parent notices, admission alerts, outbox logging.</td>
+            </tr>
+            <tr>
+              <td><strong>Cloud Media</strong></td>
+              <td>Cloudinary & Multer</td>
+              <td>Profile avatars, learning materials, and document uploads.</td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section id="models">
+        <h2 class="section-title">3. Database Models & Schema Specifications</h2>
+        <h3>User Model (src/models/User.js)</h3>
+        <p>Manages authentication, roles, and biographical profiles:</p>
+        <ul>
+          <li><code>name</code> (String, required): Full name of the user.</li>
+          <li><code>admissionNumber</code> (String, unique, sparse): Assigned pupil ID (e.g., <code>LA057</code>).</li>
+          <li><code>email</code> (String, unique): User login email.</li>
+          <li><code>password</code> (String, hashed): Salted bcrypt hash.</li>
+          <li><code>role</code> (Enum): <code>student</code>, <code>teacher</code>, <code>admin</code>, <code>superadmin</code>.</li>
+          <li><code>grade</code> (String): Assigned student class (e.g., "Grade 7").</li>
+          <li><code>classTeacher</code> (String): Assigned class level for teachers.</li>
+        </ul>
+
+        <h3>ExamResult Model (src/models/ExamResult.js)</h3>
+        <p>Records academic assessment data per examination cycle:</p>
+        <ul>
+          <li><code>studentId</code> (ObjectId, ref: User): Student record reference.</li>
+          <li><code>admissionNumber</code> (String, indexed): Admission number for direct lookup.</li>
+          <li><code>examType</code> (Enum): <code>Opener</code>, <code>Mid-Term</code>, <code>End-Term</code>.</li>
+          <li><code>term</code> (Enum): <code>Term 1</code>, <code>Term 2</code>, <code>Term 3</code>.</li>
+          <li><code>year</code> (Number): Assessment year (e.g., 2026).</li>
+          <li><code>className</code> (String): Class stream identifier.</li>
+          <li><code>subjectResults</code> (Array): <code>[{ subjectName, marks, grade }]</code>.</li>
+          <li><code>overallGrade</code> (String): Calculated CBE grade level.</li>
+          <li><code>position</code> (String): Calculated rank in class stream (e.g., "2 / 23").</li>
+        </ul>
+      </section>
+
+      <section id="grading">
+        <h2 class="section-title">4. CBC Grading Framework & Ranking Logic</h2>
+        <p>Kenyan CBC assessments translate percentages into four standard bands split into sub-levels:</p>
+        <table>
+          <thead>
+            <tr>
+              <th>Marks Range</th>
+              <th>CBC Grade Level</th>
+              <th>Level Descriptor</th>
+              <th>Rubric Points</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>90% – 100%</td><td><strong>EE1</strong></td><td>Exceeding Expectations 1</td><td>8</td></tr>
+            <tr><td>75% – 89%</td><td><strong>EE2</strong></td><td>Exceeding Expectations 2</td><td>7</td></tr>
+            <tr><td>58% – 74%</td><td><strong>ME1</strong></td><td>Meeting Expectations 1</td><td>6</td></tr>
+            <tr><td>41% – 57%</td><td><strong>ME2</strong></td><td>Meeting Expectations 2</td><td>5</td></tr>
+            <tr><td>31% – 40%</td><td><strong>AE1</strong></td><td>Approaching Expectations 1</td><td>4</td></tr>
+            <tr><td>21% – 30%</td><td><strong>AE2</strong></td><td>Approaching Expectations 2</td><td>3</td></tr>
+            <tr><td>11% – 20%</td><td><strong>BE1</strong></td><td>Below Expectations 1</td><td>2</td></tr>
+            <tr><td>0% – 10%</td><td><strong>BE2</strong></td><td>Below Expectations 2</td><td>1</td></tr>
+          </tbody>
+        </table>
+
+        <h3>Class Stream Position / Ranking Calculation</h3>
+        <p>The ranking algorithm evaluates all students in the same class stream for the specific exam cycle and ranks them by total marks:</p>
+        <pre><code>// Dynamic Class Ranking Algorithm
+const classExams = await ExamResult.find({
+  className: new RegExp('^' + exam.className.trim() + '$', 'i'),
+  examType: new RegExp('^' + exam.examType.trim() + '$', 'i'),
+  term: new RegExp('^' + exam.term.trim() + '$', 'i'),
+  year: Number(exam.year),
+}).lean();
+
+const getScore = (e) =>
+  (e.subjectResults || []).reduce((sum, s) => sum + (Number(s.marks) || 0), 0);
+
+const targetScore = getScore(exam);
+const rank = classExams.filter((e) => getScore(e) > targetScore).length + 1;
+const position = `${rank} / ${classExams.length}`; // e.g. "2 / 23"</code></pre>
+      </section>
+
+      <section id="api">
+        <h2 class="section-title">5. Core REST API Reference</h2>
+        <table>
+          <thead>
+            <tr>
+              <th>Method</th>
+              <th>Endpoint</th>
+              <th>Role</th>
+              <th>Description</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><span class="badge badge-post">POST</span></td>
+              <td><code>/api/auth/login</code></td>
+              <td>Public</td>
+              <td>Authenticate user credentials and issue JWT bearer token.</td>
+            </tr>
+            <tr>
+              <td><span class="badge badge-get">GET</span></td>
+              <td><code>/api/exams/:admissionNumber</code></td>
+              <td>Student/Teacher</td>
+              <td>Retrieve full exam history with student names and computed class rank.</td>
+            </tr>
+            <tr>
+              <td><span class="badge badge-post">POST</span></td>
+              <td><code>/api/exams/student-report</code></td>
+              <td>Public/Auth</td>
+              <td>Generate official PDF report card with <strong>LISKAN JOY ACADEMY</strong> banner.</td>
+            </tr>
+            <tr>
+              <td><span class="badge badge-get">GET</span></td>
+              <td><code>/api/exams/:adm/:type/:t/:y/pdf</code></td>
+              <td>Student/Teacher</td>
+              <td>Direct PDF stream download route.</td>
+            </tr>
+            <tr>
+              <td><span class="badge badge-post">POST</span></td>
+              <td><code>/api/exams/upload</code></td>
+              <td>Teacher</td>
+              <td>Upload exam CSV/Excel spreadsheets with automated CBE grade computation.</td>
+            </tr>
+            <tr>
+              <td><span class="badge badge-get">GET</span></td>
+              <td><code>/api/exams/class/performance</code></td>
+              <td>Teacher/Admin</td>
+              <td>Fetch subject averages, total marks, and mean scores for the class.</td>
+            </tr>
+            <tr>
+              <td><span class="badge badge-post">POST</span></td>
+              <td><code>/api/admin/messages/bulk-sms</code></td>
+              <td>Admin</td>
+              <td>Dispatch bulk SMS announcements to parents via Celcom Africa.</td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section id="pdf">
+        <h2 class="section-title">6. Official Exam Report Card & PDF Engine</h2>
+        <p>The report card layout conforms to standard Kenyan academic reporting guidelines:</p>
+        <ul>
+          <li><strong>Header Banner:</strong> Forest green (#2e7d32, 515x70 pt) with centered text: <code>LISKAN JOY ACADEMY</code> in 18 pt bold, followed by <code>STUDENT: &lt;NAME&gt;</code> in 13 pt, and <code>OFFICIAL STUDENT EXAM REPORT CARD</code> in 9.5 pt.</li>
+          <li><strong>Student Information Box:</strong> Dual-column card displaying Student Name, Admission No, and Exam Period on the left; Overall Grade, Position / Rank (e.g. <code>2 / 23</code>), and Date Issued on the right.</li>
+          <li><strong>Subject Performance Grid:</strong> Full tabular borders with Subject name, Percentage mark, CBE grade level, and CBC rubric points.</li>
+          <li><strong>Summary Row:</strong> Aggregated total marks, class average percentage, and overall CBE qualification level.</li>
+          <li><strong>Teacher's Remark:</strong> Formatted comment callout box (#f1f8e9) with italic appraisal notes.</li>
+          <li><strong>Official Endorsements:</strong> Dual signature approval lines for Class Teacher and Headteacher.</li>
+        </ul>
+      </section>
+
+      <section id="frontend">
+        <h2 class="section-title">7. Frontend SPA & Portals</h2>
+        <p>The frontend application is structured into four distinct portal experiences gated by <code>ProtectedRoute.jsx</code>:</p>
+        <ul>
+          <li><strong>Student Portal (<code>/student/*</code>):</strong> View student bio and school motto marquee, access CBC exam reports with instant PDF downloads, take interactive quizzes, watch educational video lessons, and monitor announcements.</li>
+          <li><strong>Teacher Portal (<code>/teacher/*</code>):</strong> Class performance analytics dashboard, CSV mark sheet uploader, quiz creator with question authoring, student quiz attempt grader, and disciplinary logging.</li>
+          <li><strong>Admin Portal (<code>/admin/*</code>):</strong> Full school performance metrics, user directory CRUD for students and teachers, bulk SMS broadcaster, and outbox delivery logs.</li>
+          <li><strong>SuperAdmin Portal (<code>/superadmin/*</code>):</strong> Multi-tenant school registration, administrator provisioning, system audit logs, and global platform configuration.</li>
+        </ul>
+
+        <h3>4-Tier Resilient PDF Softcopy Download Pipeline</h3>
+        <ol style="margin-left: 20px;">
+          <li><strong>Tier 1:</strong> Server-side PDFKit vector PDF generation via <code>POST /api/exams/student-report</code>.</li>
+          <li><strong>Tier 2:</strong> Direct REST endpoint stream fallback via <code>GET /api/exams/:adm/:type/:t/:y/pdf</code>.</li>
+          <li><strong>Tier 3:</strong> In-browser vector generation using <code>jsPDF</code> (operates even if server is offline).</li>
+          <li><strong>Tier 4:</strong> Browser print dialog with printable HTML view (<code>window.print()</code>).</li>
+        </ol>
+      </section>
+
+      <section id="deployment">
+        <h2 class="section-title">8. Setup, Running & Deployment Guide</h2>
+        <h3>Backend Environment (.env)</h3>
+        <pre><code>PORT=5000
+MONGO_URI=mongodb+srv://&lt;user&gt;:&lt;password&gt;@cluster0.mongodb.net/schoolDB?retryWrites=true&w=majority
+JWT_SECRET=your_jwt_secret_key
+JWT_REFRESH_SECRET=your_jwt_refresh_secret
+BASE_URL=https://smb.onrender.com
+CELCOM_API_KEY=124309f610521606b8d82bd240e7e0a6
+CELCOM_PARTNER_ID=1374
+CELCOM_SHORTCODE=LISKANJOY
+CELCOM_BASE_URL=https://isms.celcomafrica.com/api/services/sendsms/</code></pre>
+
+        <h3>Frontend Environment (.env)</h3>
+        <pre><code>VITE_API_URL=https://smb.onrender.com/api</code></pre>
+
+        <h3>Running the System Locally</h3>
+        <p>1. Start the backend:</p>
+        <pre><code>cd "C:\Users\pc owner\Documents\EduSphere-backend"
+npm install
+npm run dev</code></pre>
+        <p>2. Start the frontend:</p>
+        <pre><code>cd "C:\Users\pc owner\Documents\EduSphere-frontend"
+npm.cmd install
+npm.cmd run dev</code></pre>
+      </section>
+    </main>
+  </div>
+</body>
+</html>

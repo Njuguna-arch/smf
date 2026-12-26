@@ -18,13 +18,16 @@ import StudentDiscipline from "./pages/StudentDiscipline";
 import StudentExamResults from "./pages/StudentExamResults";
 import StudentQuizzesPage from "./pages/StudentQuizzesPage";
 import StudentAnnouncements from "./pages/StudentAnnouncements";
+import StudentAttendance from "./pages/StudentAttendance";
 
 import TeacherDashboard from "./pages/TeacherDashboard";
 import TeacherExamResults from "./pages/TeacherExamResults";
 import TeacherDiscipline from "./pages/TeacherDiscipline";
+import TeacherAttendance from "./pages/TeacherAttendance";
 
 // Admin Pages
 import AdminDashboard from "./pages/AdminDashboard";
+import AdminAttendance from "./pages/AdminAttendance";
 import ManageUsers from "./pages/ManageUsers";
 import Announcements from "./pages/Announcements";
 import Sentbox from "./pages/Sentbox";
@@ -96,6 +99,14 @@ function App() {
                 </ProtectedRoute>
               }
             />
+            <Route
+              path="attendance"
+              element={
+                <ProtectedRoute allowedRoles={["student"]}>
+                  <StudentAttendance />
+                </ProtectedRoute>
+              }
+            />
           </Route>
 
           {/* Teacher routes */}
@@ -121,6 +132,14 @@ function App() {
               element={
                 <ProtectedRoute allowedRoles={["teacher"]}>
                   <TeacherDiscipline />
+                </ProtectedRoute>
+              }
+            />
+            <Route
+              path="attendance"
+              element={
+                <ProtectedRoute allowedRoles={["teacher"]}>
+                  <TeacherAttendance />
                 </ProtectedRoute>
               }
             />
@@ -158,6 +177,14 @@ function App() {
               element={
                 <ProtectedRoute allowedRoles={["admin"]}>
                   <AdminDashboard />
+                </ProtectedRoute>
+              }
+            />
+            <Route
+              path="attendance"
+              element={
+                <ProtectedRoute allowedRoles={["admin"]}>
+                  <AdminAttendance />
                 </ProtectedRoute>
               }
             />

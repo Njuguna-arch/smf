@@ -8,6 +8,7 @@ const Sidebar = () => {
 
   const navItems = [
     { label: "Profile", path: "profile" },
+    { label: "Attendance", path: "attendance" },
     { label: "Quizzes", path: "quizzes" },
     { label: "Exam Results", path: "exam-results" },
     { label: "Videos", path: "videos" },

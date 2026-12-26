@@ -6,6 +6,7 @@ const TeacherSidebar = () => {
 
   const navItems = [
     { label: "Dashboard", path: "" },
+    { label: "Attendance", path: "attendance" },
     { label: "Exams", path: "exams" },
     { label: "Discipline", path: "discipline" },
     { label: "Upload Video", path: "videos/upload" },
@@ -21,7 +22,8 @@ const TeacherSidebar = () => {
         color: "#fff",
         transition: "width 0.3s",
         padding: "1rem",
-        minHeight: "100vh",
+        minHeight: "100%",
+        boxSizing: "border-box",
       }}
     >
       {/* Collapse toggle */}
