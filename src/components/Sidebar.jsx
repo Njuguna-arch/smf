@@ -1,10 +1,14 @@
 import React, { useState } from "react";
 import { NavLink } from "react-router-dom";
 import { getPhotoUrl, DEFAULT_AVATAR } from "../config";
+import { useAppTheme } from "../context/ThemeContext";
+import { getSidebarStyles } from "../theme";
 
 const Sidebar = () => {
   const user = JSON.parse(localStorage.getItem("user"));
   const [collapsed, setCollapsed] = useState(false);
+  const { tokens } = useAppTheme();
+  const s = getSidebarStyles(tokens, collapsed);
 
   const navItems = [
     { label: "Profile", path: "profile" },
@@ -15,90 +19,96 @@ const Sidebar = () => {
     { label: "Videos", path: "videos" },
     { label: "Discipline", path: "discipline" },
     { label: "Announcements", path: "announcements" },
+    { label: "Settings", path: "settings" },
   ];
-
-  const styles = {
-    sidebar: {
-      width: collapsed ? "60px" : "240px",
-      backgroundColor: "#2e7d32",
-      color: "#fff",
-      transition: "width 0.3s",
-      padding: "1rem",
-      minHeight: "100vh",
-    },
-    toggle: {
-      cursor: "pointer",
-      marginBottom: "1rem",
-      textAlign: "center",
-      fontWeight: "bold",
-    },
-    avatar: {
-      width: "100px",
-      height: "100px",
-      borderRadius: "50%",
-      objectFit: "cover",
-      margin: "0 auto 1rem",
-      display: collapsed ? "none" : "block",
-      border: "2px solid #fff",
-    },
-    name: {
-      textAlign: "center",
-      fontWeight: "bold",
-      marginBottom: "1rem",
-      display: collapsed ? "none" : "block",
-    },
-    navLink: {
-      padding: "0.5rem",
-      borderRadius: "4px",
-      marginBottom: "0.5rem",
-      textDecoration: "none",
-      color: "#fff",
-      display: "block",
-    },
-    activeNavLink: {
-      backgroundColor: "#1b5e20",
-      fontWeight: "bold",
-    },
-  };
 
   const photoSrc = getPhotoUrl(user?.photoUrl);
 
   return (
-    <div style={styles.sidebar}>
-      <div style={styles.toggle} onClick={() => setCollapsed(!collapsed)}>
+    <aside style={s.container}>
+      <div style={s.brandBox}>
+        <div
+          style={{
+            display: "flex",
+            alignItems: "center",
+            justifyContent: collapsed ? "center" : "flex-start",
+            gap: "10px",
+          }}
+        >
+          <span style={s.brandBadge}>E</span>
+          {!collapsed && (
+            <div>
+              <div style={{ fontSize: "1.05rem", fontWeight: 800, color: tokens.textPrimary, lineHeight: 1.1 }}>
+                EduSphere
+              </div>
+              <span style={s.roleTag}>Student Portal</span>
+            </div>
+          )}
+        </div>
+      </div>
+
+      <div style={s.toggleBtn} onClick={() => setCollapsed(!collapsed)}>
         {collapsed ? ">>" : "<<"}
       </div>
 
-      {user && (
-        <>
+      {user && !collapsed && (
+        <div
+          style={{
+            textAlign: "center",
+            marginBottom: "1rem",
+            padding: "0.85rem 0.5rem",
+            borderRadius: "12px",
+            backgroundColor: tokens.tintSoft,
+            border: `1px solid ${tokens.tintBorder}`,
+          }}
+        >
           <img
             src={photoSrc}
             alt={user.name || "Student"}
             crossOrigin="anonymous"
-            style={styles.avatar}
+            style={{
+              width: "76px",
+              height: "76px",
+              borderRadius: "50%",
+              objectFit: "cover",
+              margin: "0 auto 0.5rem",
+              display: "block",
+              border: `3px solid ${tokens.primary}`,
+            }}
             onError={(e) => {
               e.currentTarget.onerror = null;
               e.currentTarget.src = DEFAULT_AVATAR;
             }}
           />
-          <div style={styles.name}>{user.name}</div>
-        </>
+          <div style={{ fontWeight: 700, fontSize: "0.9rem", color: tokens.textPrimary }}>
+            {user.name}
+          </div>
+          {user.grade && (
+            <div style={{ fontSize: "0.75rem", fontWeight: 600, color: tokens.primaryDeep, marginTop: "2px" }}>
+              {user.grade}
+            </div>
+          )}
+        </div>
       )}
 
-      {navItems.map((item) => (
-        <NavLink
-          key={item.path}
-          to={`/student/${item.path}`}
-          style={({ isActive }) =>
-            isActive
-              ? { ...styles.navLink, ...styles.activeNavLink }
-              : styles.navLink
-          }
-        >
-          {collapsed ? item.label[0] : item.label}
-        </NavLink>
-      ))}
-    </div>
+      <nav style={{ flex: 1 }}>
+        {navItems.map((item) => (
+          <NavLink
+            key={item.path}
+            to={`/student/${item.path}`}
+            title={item.label}
+            style={({ isActive }) => ({
+              ...s.link,
+              justifyContent: collapsed ? "center" : "flex-start",
+              padding: collapsed ? "0.65rem 0.4rem" : "0.62rem 0.9rem",
+              ...(isActive ? s.activeLink : {}),
+            })}
+          >
+            {collapsed ? item.label[0] : item.label}
+          </NavLink>
+        ))}
+      </nav>
+    </aside>
   );
 };
 

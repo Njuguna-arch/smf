@@ -255,8 +255,8 @@ const TeacherAttendance = () => {
           borderRadius: 3,
           color: "#fff",
           background:
-            "linear-gradient(135deg, #1565c0 0%, #0d47a1 55%, #1b5e20 100%)",
-          boxShadow: "0 8px 24px rgba(13,71,161,0.18)",
+            "linear-gradient(135deg, #3b82f6 0%, #6366f1 100%)",
+          boxShadow: "0 10px 24px rgba(99,102,241,0.22)",
           display: "flex",
           flexWrap: "wrap",
           alignItems: "center",

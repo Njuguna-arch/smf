@@ -329,7 +329,7 @@ const AdminDashboard = () => {
 
   return (
     <div style={{ padding: "2rem", fontFamily: "Arial, sans-serif" }}>
-      <h2 style={{ color: "#1565c0", marginBottom: "1.2rem" }}>Admin Dashboard</h2>
+      <h2 style={{ color: "#0f172a", marginBottom: "1.2rem", fontWeight: 800 }}>Admin Dashboard</h2>
 
       <div
         style={{
@@ -418,24 +418,27 @@ const AdminDashboard = () => {
 };
 
 const thStyle = {
-  border: "1px solid #ccc",
+  border: "1px solid #fed7aa",
   padding: "10px",
   textAlign: "center",
-  backgroundColor: "#e0e0e0",
+  backgroundColor: "#fff7ed",
+  color: "#475569",
+  fontWeight: 700,
 };
 
 const tdStyle = {
-  border: "1px solid #ccc",
+  border: "1px solid #e2e8f0",
   padding: "10px",
   textAlign: "center",
 };
 
 const selectStyle = {
   padding: "6px 12px",
-  borderRadius: "4px",
-  border: "1px solid #ccc",
+  borderRadius: "8px",
+  border: "1px solid #fed7aa",
   marginLeft: "0.5rem",
   fontSize: "0.95rem",
+  backgroundColor: "#fff",
 };
 
 export default AdminDashboard;

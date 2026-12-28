@@ -94,7 +94,7 @@ const TeacherDashboard = () => {
 
   return (
     <Box sx={{ p: 3 }}>
-      <Typography variant="h4" gutterBottom color="primary" sx={{ fontWeight: "bold" }}>
+      <Typography variant="h4" gutterBottom sx={{ fontWeight: 800, color: "#0f172a" }}>
         Liskan Academy — Teacher Dashboard
       </Typography>
 

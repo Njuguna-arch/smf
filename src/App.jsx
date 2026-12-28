@@ -39,6 +39,7 @@ import Sentbox from "./pages/Sentbox";
 import ProtectedRoute from "./components/ProtectedRoute";
 import TeacherUploadVideo from "./components/TeacherUploadVideo";
 import AddQuizForm from "./components/AddQuizForm";
+import AppearanceSettings from "./pages/AppearanceSettings";
 
 function App() {
   return (
@@ -118,6 +119,14 @@ function App() {
                 </ProtectedRoute>
               }
             />
+            <Route
+              path="settings"
+              element={
+                <ProtectedRoute allowedRoles={["student"]}>
+                  <AppearanceSettings />
+                </ProtectedRoute>
+              }
+            />
           </Route>
 
           {/* Teacher routes */}
@@ -175,6 +184,14 @@ function App() {
               element={
                 <ProtectedRoute allowedRoles={["teacher"]}>
                   <StudentQuizzesPage />
+                </ProtectedRoute>
+              }
+            />
+            <Route
+              path="settings"
+              element={
+                <ProtectedRoute allowedRoles={["teacher"]}>
+                  <AppearanceSettings />
                 </ProtectedRoute>
               }
             />
@@ -243,6 +260,14 @@ function App() {
                 </ProtectedRoute>
               }
             />
+            <Route
+              path="settings"
+              element={
+                <ProtectedRoute allowedRoles={["admin"]}>
+                  <AppearanceSettings />
+                </ProtectedRoute>
+              }
+            />
           </Route>
 
           {/* Super Admin routes */}
@@ -253,6 +278,14 @@ function App() {
               element={
                 <ProtectedRoute allowedRoles={["superadmin"]}>
                   <SuperAdminDashboard />
+                </ProtectedRoute>
+              }
+            />
+            <Route
+              path="settings"
+              element={
+                <ProtectedRoute allowedRoles={["superadmin"]}>
+                  <AppearanceSettings />
                 </ProtectedRoute>
               }
             />

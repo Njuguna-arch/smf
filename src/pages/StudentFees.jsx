@@ -253,8 +253,8 @@ const StudentFees = () => {
           borderRadius: 3,
           color: "#fff",
           background:
-            "linear-gradient(135deg, #1b5e20 0%, #2e7d32 55%, #ea580c 100%)",
-          boxShadow: "0 10px 24px rgba(27,94,32,0.2)",
+            "linear-gradient(135deg, #fb923c 0%, #ea580c 100%)",
+          boxShadow: "0 10px 24px rgba(234,88,12,0.22)",
           display: "flex",
           flexWrap: "wrap",
           alignItems: "center",

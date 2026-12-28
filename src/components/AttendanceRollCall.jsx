@@ -728,9 +728,9 @@ const AttendanceRollCall = ({
               borderRadius: 2,
               fontWeight: 700,
               color: "#fff",
-              background: "linear-gradient(135deg, #155809 0%, #2e7d32 100%)",
+              background: "linear-gradient(135deg, #fb923c 0%, #ea580c 100%)",
               "&:hover": {
-                background: "linear-gradient(135deg, #0d3d07 0%, #1b5e20 100%)",
+                background: "linear-gradient(135deg, #f97316 0%, #c2410c 100%)",
               },
               "&.Mui-disabled": {
                 background: "#cfd8dc",

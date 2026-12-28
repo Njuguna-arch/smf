@@ -263,25 +263,25 @@ const SuperAdminDashboard = () => {
       {/* Header */}
       <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: "1.5rem" }}>
         <div>
-          <h1 style={{ color: "#1f2235", margin: "0 0 4px 0", fontSize: "28px" }}>
+          <h1 style={{ color: "#0f172a", margin: "0 0 4px 0", fontSize: "28px", fontWeight: 800 }}>
             Super Admin Control Center
           </h1>
-          <p style={{ color: "#666", margin: 0, fontSize: "14px" }}>
+          <p style={{ color: "#64748b", margin: 0, fontSize: "14px" }}>
             Multi-School Management, Access Control, Security Logs & System Settings
           </p>
         </div>
         <button
           onClick={() => setShowAddModal(true)}
           style={{
-            backgroundColor: "#2e7d32",
+            background: "linear-gradient(135deg, #fb923c 0%, #ea580c 100%)",
             color: "#fff",
             border: "none",
-            borderRadius: "6px",
+            borderRadius: "10px",
             padding: "10px 20px",
             fontWeight: "bold",
             fontSize: "14px",
             cursor: "pointer",
-            boxShadow: "0 2px 4px rgba(46,125,50,0.2)",
+            boxShadow: "0 4px 12px rgba(234,88,12,0.25)",
             display: "inline-flex",
             alignItems: "center",
             gap: "8px",
@@ -310,34 +310,38 @@ const SuperAdminDashboard = () => {
         </div>
       )}
 
-      {/* Tabs */}
+      {/* Tabs — Warm Peach Pill Bar matching Fee Management */}
       <div
         style={{
-          display: "flex",
-          gap: "10px",
-          borderBottom: "2px solid #e0e0e0",
+          display: "inline-flex",
+          flexWrap: "wrap",
+          gap: "6px",
+          padding: "6px",
+          borderRadius: "14px",
+          backgroundColor: "#fff3e8",
+          border: "1px solid #fed7aa",
           marginBottom: "1.5rem",
         }}
       >
         {[
-          { id: "overview", label: " Overview & Stats" },
-          { id: "schools", label: ` Schools Management (${schools.length})` },
-          { id: "logs", label: " System Audit Logs" },
-          { id: "settings", label: " System Settings" },
+          { id: "overview", label: "Overview & Stats" },
+          { id: "schools", label: `Schools Management (${schools.length})` },
+          { id: "logs", label: "System Audit Logs" },
+          { id: "settings", label: "System Settings" },
         ].map((tab) => (
           <button
             key={tab.id}
             onClick={() => setActiveTab(tab.id)}
             style={{
-              padding: "10px 20px",
-              background: "none",
+              padding: "9px 18px",
+              background: activeTab === tab.id ? "#ffffff" : "transparent",
               border: "none",
-              borderBottom: activeTab === tab.id ? "3px solid #2e7d32" : "3px solid transparent",
-              color: activeTab === tab.id ? "#2e7d32" : "#666",
-              fontWeight: activeTab === tab.id ? "bold" : "500",
-              fontSize: "15px",
+              borderRadius: "10px",
+              color: activeTab === tab.id ? "#c2410c" : "#64748b",
+              fontWeight: activeTab === tab.id ? "700" : "600",
+              fontSize: "14px",
               cursor: "pointer",
-              marginBottom: "-2px",
+              boxShadow: activeTab === tab.id ? "0 2px 6px rgba(234,88,12,0.12)" : "none",
               transition: "all 0.2s ease",
             }}
           >
@@ -349,64 +353,61 @@ const SuperAdminDashboard = () => {
       {/* ==================== TAB 1: OVERVIEW ==================== */}
       {activeTab === "overview" && (
         <div>
-          {/* Metric Cards Grid */}
+          {/* Metric Cards Grid — 4 Bright Gradient Cards */}
           <div
             style={{
               display: "grid",
-              gridTemplateColumns: "repeat(auto-fit, minmax(240px, 1fr))",
-              gap: "18px",
+              gridTemplateColumns: "repeat(auto-fit, minmax(220px, 1fr))",
+              gap: "16px",
               marginBottom: "2rem",
             }}
           >
-            <div style={statCardStyle("#2e7d32")}>
-              <div style={{ fontSize: "13px", color: "#666", textTransform: "uppercase", fontWeight: "bold" }}>
+            <div style={gradientStatCard("linear-gradient(135deg, #22c55e 0%, #16a34a 100%)")}>
+              <div style={{ fontSize: "13px", fontWeight: 600, opacity: 0.94 }}>
                 Total Schools
               </div>
-              <div style={{ fontSize: "32px", fontWeight: "bold", color: "#1f2235", marginTop: "8px" }}>
+              <div style={{ fontSize: "34px", fontWeight: 800, marginTop: "6px", lineHeight: 1.1 }}>
                 {stats?.schools?.total ?? schools.length}
               </div>
-              <div style={{ fontSize: "12px", color: "#2e7d32", marginTop: "6px" }}>
+              <div style={{ fontSize: "12px", opacity: 0.9, marginTop: "8px" }}>
                 ● {stats?.schools?.active ?? schools.filter((s) => s.status !== "disabled").length} Active &nbsp;|&nbsp;
-                <span style={{ color: "#d32f2f" }}>
-                  {" "}
-                  ● {stats?.schools?.disabled ?? schools.filter((s) => s.status === "disabled").length} Disabled
-                </span>
+                ● {stats?.schools?.disabled ?? schools.filter((s) => s.status === "disabled").length} Disabled
               </div>
             </div>
 
-            <div style={statCardStyle("#1976d2")}>
-              <div style={{ fontSize: "13px", color: "#666", textTransform: "uppercase", fontWeight: "bold" }}>
+            <div style={gradientStatCard("linear-gradient(135deg, #fb923c 0%, #ea580c 100%)")}>
+              <div style={{ fontSize: "13px", fontWeight: 600, opacity: 0.94 }}>
                 School Admins
               </div>
-              <div style={{ fontSize: "32px", fontWeight: "bold", color: "#1f2235", marginTop: "8px" }}>
+              <div style={{ fontSize: "34px", fontWeight: 800, marginTop: "6px", lineHeight: 1.1 }}>
                 {stats?.users?.admins ?? schools.length}
               </div>
-              <div style={{ fontSize: "12px", color: "#666", marginTop: "6px" }}>
+              <div style={{ fontSize: "12px", opacity: 0.9, marginTop: "8px" }}>
                 Dedicated admins managing institutions
               </div>
             </div>
 
-            <div style={statCardStyle("#f57c00")}>
-              <div style={{ fontSize: "13px", color: "#666", textTransform: "uppercase", fontWeight: "bold" }}>
-                Teachers & Students
+            <div style={gradientStatCard("linear-gradient(135deg, #3b82f6 0%, #6366f1 100%)")}>
+              <div style={{ fontSize: "13px", fontWeight: 600, opacity: 0.94 }}>
+                Teachers &amp; Students
               </div>
-              <div style={{ fontSize: "32px", fontWeight: "bold", color: "#1f2235", marginTop: "8px" }}>
+              <div style={{ fontSize: "34px", fontWeight: 800, marginTop: "6px", lineHeight: 1.1 }}>
                 {(stats?.users?.teachers ?? 0) + (stats?.users?.students ?? 0)}
               </div>
-              <div style={{ fontSize: "12px", color: "#666", marginTop: "6px" }}>
+              <div style={{ fontSize: "12px", opacity: 0.9, marginTop: "8px" }}>
                 {stats?.users?.teachers ?? 0} Teachers &nbsp;|&nbsp; {stats?.users?.students ?? 0} Pupils
               </div>
             </div>
 
-            <div style={statCardStyle("#7b1fa2")}>
-              <div style={{ fontSize: "13px", color: "#666", textTransform: "uppercase", fontWeight: "bold" }}>
+            <div style={gradientStatCard("linear-gradient(135deg, #22d3ee 0%, #0284c7 100%)")}>
+              <div style={{ fontSize: "13px", fontWeight: 600, opacity: 0.94 }}>
                 System Activity
               </div>
-              <div style={{ fontSize: "32px", fontWeight: "bold", color: "#1f2235", marginTop: "8px" }}>
+              <div style={{ fontSize: "34px", fontWeight: 800, marginTop: "6px", lineHeight: 1.1 }}>
                 {stats?.system?.totalLogs ?? logs.length}
               </div>
-              <div style={{ fontSize: "12px", color: "#666", marginTop: "6px" }}>
-                Recorded security & audit events
+              <div style={{ fontSize: "12px", opacity: 0.9, marginTop: "8px" }}>
+                Recorded security &amp; audit events
               </div>
             </div>
           </div>
@@ -419,25 +420,25 @@ const SuperAdminDashboard = () => {
               <div style={{ display: "flex", flexDirection: "column", gap: "10px" }}>
                 <button
                   onClick={() => setShowAddModal(true)}
-                  style={actionBtnStyle("#2e7d32")}
+                  style={actionBtnStyle("linear-gradient(135deg, #22c55e 0%, #16a34a 100%)")}
                 >
                   <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-plus preview-icon"><path d="M5 12h14"/><path d="M12 5v14"/></svg> Register New School with Admin
                 </button>
                 <button
                   onClick={() => setActiveTab("schools")}
-                  style={actionBtnStyle("#1976d2")}
+                  style={actionBtnStyle("linear-gradient(135deg, #fb923c 0%, #ea580c 100%)")}
                 >
                   <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-school preview-icon"><path d="M14 21v-3a2 2 0 0 0-4 0v3"/><path d="M18 4.933V21"/><path d="m4 6 7.106-3.79a2 2 0 0 1 1.788 0L20 6"/><path d="m6 11-3.52 2.147a1 1 0 0 0-.48.854V19a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-5a1 1 0 0 0-.48-.853L18 11"/><path d="M6 4.933V21"/><circle cx="12" cy="9" r="2"/></svg> View & Manage Schools List ({schools.length})
                 </button>
                 <button
                   onClick={() => setActiveTab("logs")}
-                  style={actionBtnStyle("#546e7a")}
+                  style={actionBtnStyle("linear-gradient(135deg, #3b82f6 0%, #6366f1 100%)")}
                 >
                   <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-scroll-text preview-icon"><path d="M15 12h-5"/><path d="M15 8h-5"/><path d="M19 17V5a2 2 0 0 0-2-2H4"/><path d="M8 21h12a2 2 0 0 0 2-2v-1a1 1 0 0 0-1-1H11a1 1 0 0 0-1 1v1a2 2 0 1 1-4 0V5a2 2 0 1 0-4 0v2a1 1 0 0 0 1 1h3"/></svg> Inspect Security & System Logs
                 </button>
                 <button
                   onClick={() => setActiveTab("settings")}
-                  style={actionBtnStyle("#37474f")}
+                  style={actionBtnStyle("linear-gradient(135deg, #22d3ee 0%, #0284c7 100%)")}
                 >
                   <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-cog preview-icon"><path d="M11 10.27 7 3.34"/><path d="m11 13.73-4 6.93"/><path d="M12 22v-2"/><path d="M12 2v2"/><path d="M14 12h8"/><path d="m17 20.66-1-1.73"/><path d="m17 3.34-1 1.73"/><path d="M2 12h2"/><path d="m20.66 17-1.73-1"/><path d="m20.66 7-1.73 1"/><path d="m3.34 17 1.73-1"/><path d="m3.34 7 1.73 1"/><circle cx="12" cy="12" r="2"/><circle cx="12" cy="12" r="8"/></svg> Platform Settings & Maintenance
                 </button>
@@ -1228,14 +1229,6 @@ const SuperAdminDashboard = () => {
 };
 
 // --- Styles ---
-const statCardStyle = (borderColor) => ({
-  backgroundColor: "#fff",
-  padding: "1.2rem",
-  borderRadius: "8px",
-  boxShadow: "0 2px 6px rgba(0,0,0,0.06)",
-  borderTop: `4px solid ${borderColor}`,
-});
-
 const sectionBoxStyle = {
   backgroundColor: "#fff",
   padding: "1.5rem",
@@ -1243,17 +1236,30 @@ const sectionBoxStyle = {
   boxShadow: "0 2px 6px rgba(0,0,0,0.06)",
 };
 
-const actionBtnStyle = (bgColor) => ({
-  padding: "10px 16px",
-  backgroundColor: bgColor,
+const actionBtnStyle = (bg) => ({
+  padding: "11px 16px",
+  background: bg,
   color: "#fff",
   border: "none",
-  borderRadius: "6px",
+  borderRadius: "10px",
   fontWeight: "bold",
   fontSize: "13px",
   cursor: "pointer",
   textAlign: "left",
+  boxShadow: "0 4px 12px rgba(15,23,42,0.1)",
   transition: "opacity 0.2s ease",
+});
+
+const gradientStatCard = (gradient) => ({
+  background: gradient,
+  color: "#fff",
+  padding: "1.4rem",
+  borderRadius: "16px",
+  boxShadow: "0 10px 22px rgba(15,23,42,0.12)",
+  minHeight: "120px",
+  display: "flex",
+  flexDirection: "column",
+  justifyContent: "space-between",
 });
 
 const labelStyle = {

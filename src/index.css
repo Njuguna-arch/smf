@@ -1,9 +1,53 @@
-/* index.css — base styles for your app */
+/* index.css — Dynamic Bright EduSphere Theme */
+:root {
+  --es-primary: #f97316;
+  --es-primary-dark: #ea580c;
+  --es-primary-deep: #c2410c;
+  --es-primary-light: #fb923c;
+  --es-primary-gradient: linear-gradient(135deg, #fb923c 0%, #ea580c 100%);
+
+  --es-orange: #f97316;
+  --es-orange-dark: #ea580c;
+  --es-orange-deep: #c2410c;
+  --es-peach-bg: #fff3e8;
+  --es-peach-soft: #fff7ed;
+  --es-peach-border: #fed7aa;
+
+  --es-green: #22c55e;
+  --es-green-dark: #16a34a;
+  --es-indigo: #3b82f6;
+  --es-indigo-dark: #6366f1;
+  --es-cyan: #22d3ee;
+  --es-cyan-dark: #0284c7;
+
+  --es-canvas: #fffaf5;
+  --es-surface: #ffffff;
+  --es-surface-alt: #f8fafc;
+  --es-border: #e2e8f0;
+  --es-text: #0f172a;
+  --es-text-secondary: #475569;
+  --es-text-muted: #64748b;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
 body {
   margin: 0;
-  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-  background-color: #f9f9f9;
-  color: #333;
+  font-family: 'Segoe UI', Roboto, Tahoma, Geneva, Verdana, sans-serif;
+  background-color: var(--es-canvas);
+  color: var(--es-text);
+  -webkit-font-smoothing: antialiased;
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+h1,
+h2,
+h3 {
+  color: var(--es-text);
 }
 
 h2 {
@@ -12,13 +56,15 @@ h2 {
 
 button {
   padding: 0.5rem 1rem;
-  background-color: #1976d2;
-  color: white;
+  background-color: var(--es-primary);
+  color: #ffffff;
   border: none;
-  border-radius: 4px;
+  border-radius: 8px;
   cursor: pointer;
+  font-weight: 600;
+  transition: background-color 0.2s ease, transform 0.1s ease;
 }
 
 button:hover {
-  background-color: #1565c0;
+  background-color: var(--es-primary-dark);
 }

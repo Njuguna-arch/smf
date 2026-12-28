@@ -1,118 +1,66 @@
 import React from "react";
 import { Outlet, NavLink } from "react-router-dom";
+import { useAppTheme } from "../context/ThemeContext";
+import { getSidebarStyles } from "../theme";
 
 const AdminLayout = () => {
-  const linkStyle = {
-    color: "#fff",
-    textDecoration: "none",
-    display: "block",
-    padding: "0.5rem 1rem",
-    borderRadius: "4px",
-    transition: "background-color 0.3s ease",
-  };
+  const { tokens } = useAppTheme();
+  const s = getSidebarStyles(tokens, false);
 
-  const activeStyle = {
-    backgroundColor: "#0d3d07",
-    fontWeight: "bold",
-  };
+  const navItems = [
+    { label: "Dashboard", path: "/admin/dashboard" },
+    { label: "Attendance", path: "/admin/attendance" },
+    { label: "Fee Management", path: "/admin/fees" },
+    { label: "Students", path: "/admin/students" },
+    { label: "Teachers & Admins", path: "/admin/staff" },
+    { label: "Announcements", path: "/admin/announcements" },
+    { label: "Sentbox", path: "/admin/sentbox" },
+    { label: "Settings", path: "/admin/settings" },
+  ];
 
   return (
-    <div style={{ display: "flex", minHeight: "100vh", fontFamily: "Arial, sans-serif" }}>
-      <aside
-        style={{
-          width: "220px",
-          backgroundColor: "#155809",
-          color: "#fff",
-          padding: "1rem",
-          display: "flex",
-          flexDirection: "column",
-        }}
-      >
-        <h3 style={{ marginBottom: "1.5rem" }}>Admin Panel</h3>
-        <nav>
+    <div
+      style={{
+        display: "flex",
+        minHeight: "100vh",
+        backgroundColor: tokens.canvas,
+        fontFamily: "'Segoe UI', Roboto, Tahoma, Geneva, Verdana, sans-serif",
+        transition: "background-color 0.25s ease",
+      }}
+    >
+      <aside style={s.container}>
+        <div style={s.brandBox}>
+          <div style={{ display: "flex", alignItems: "center", gap: "10px" }}>
+            <span style={s.brandBadge}>E</span>
+            <div>
+              <div style={{ fontSize: "1.05rem", fontWeight: 800, color: tokens.textPrimary, lineHeight: 1.1 }}>
+                EduSphere
+              </div>
+              <span style={s.roleTag}>Admin Portal</span>
+            </div>
+          </div>
+        </div>
+
+        <nav style={{ flex: 1 }}>
           <ul style={{ listStyle: "none", padding: 0, margin: 0 }}>
-            <li style={{ marginBottom: "0.5rem" }}>
-              <NavLink
-                to="/admin/dashboard"
-                style={({ isActive }) => ({
-                  ...linkStyle,
-                  ...(isActive ? activeStyle : {}),
-                })}
-              >
-                Dashboard
-              </NavLink>
-            </li>
-            <li style={{ marginBottom: "0.5rem" }}>
-              <NavLink
-                to="/admin/attendance"
-                style={({ isActive }) => ({
-                  ...linkStyle,
-                  ...(isActive ? activeStyle : {}),
-                })}
-              >
-                Attendance
-              </NavLink>
-            </li>
-            <li style={{ marginBottom: "0.5rem" }}>
-              <NavLink
-                to="/admin/fees"
-                style={({ isActive }) => ({
-                  ...linkStyle,
-                  ...(isActive ? activeStyle : {}),
-                })}
-              >
-                Fee Management
-              </NavLink>
-            </li>
-            <li style={{ marginBottom: "0.5rem" }}>
-              <NavLink
-                to="/admin/students"
-                style={({ isActive }) => ({
-                  ...linkStyle,
-                  ...(isActive ? activeStyle : {}),
-                })}
-              >
-                Students
-              </NavLink>
-            </li>
-            <li style={{ marginBottom: "0.5rem" }}>
-              <NavLink
-                to="/admin/staff"
-                style={({ isActive }) => ({
-                  ...linkStyle,
-                  ...(isActive ? activeStyle : {}),
-                })}
-              >
-                Teachers &amp; Admins
-              </NavLink>
-            </li>
-            <li style={{ marginBottom: "0.5rem" }}>
-              <NavLink
-                to="/admin/announcements"
-                style={({ isActive }) => ({
-                  ...linkStyle,
-                  ...(isActive ? activeStyle : {}),
-                })}
-              >
-                Announcements
-              </NavLink>
-            </li>
-            <li style={{ marginBottom: "0.5rem" }}>
-              <NavLink
-                to="/admin/sentbox"
-                style={({ isActive }) => ({
-                  ...linkStyle,
-                  ...(isActive ? activeStyle : {}),
-                })}
-              >
-                Sentbox
-              </NavLink>
-            </li>
+            {navItems.map((item) => (
+              <li key={item.path}>
+                <NavLink
+                  to={item.path}
+                  style={({ isActive }) => ({
+                    ...s.link,
+                    ...(isActive ? s.activeLink : {}),
+                  })}
+                >
+                  {item.label}
+                </NavLink>
+              </li>
+            ))}
           </ul>
         </nav>
       </aside>
 
-      <main style={{ flex: 1, padding: "2rem", backgroundColor: "#f9f9f9" }}>
+      <main style={{ flex: 1, padding: "1.75rem", backgroundColor: tokens.canvas, minWidth: 0, transition: "background-color 0.25s ease" }}>
         <Outlet />
       </main>
     </div>

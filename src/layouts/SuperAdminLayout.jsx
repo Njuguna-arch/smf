@@ -1,25 +1,14 @@
 import React, { useContext } from "react";
 import { Outlet, NavLink, useNavigate } from "react-router-dom";
 import { UserContext } from "../context/UserContext";
+import { useAppTheme } from "../context/ThemeContext";
+import { getSidebarStyles } from "../theme";
 
 const SuperAdminLayout = () => {
   const { user, logoutUser } = useContext(UserContext);
+  const { tokens } = useAppTheme();
+  const s = getSidebarStyles(tokens, false);
   const navigate = useNavigate();
-
-  const linkStyle = {
-    color: "#fff",
-    textDecoration: "none",
-    display: "block",
-    padding: "0.6rem 1rem",
-    borderRadius: "6px",
-    transition: "background-color 0.2s ease",
-    fontSize: "14px",
-  };
-
-  const activeStyle = {
-    backgroundColor: "#2e7d32",
-    fontWeight: "bold",
-  };
 
   const handleLogout = () => {
     logoutUser();
@@ -27,67 +16,78 @@ const SuperAdminLayout = () => {
   };
 
   return (
-    <div style={{ display: "flex", minHeight: "100vh", fontFamily: "'Segoe UI', Roboto, sans-serif" }}>
-      <aside
-        style={{
-          width: "240px",
-          backgroundColor: "#1f2235",
-          color: "#fff",
-          padding: "1.5rem 1rem",
-          display: "flex",
-          flexDirection: "column",
-          boxShadow: "2px 0 8px rgba(0,0,0,0.1)",
-        }}
-      >
-        <div style={{ marginBottom: "2rem", borderBottom: "1px solid #333a56", paddingBottom: "1rem" }}>
-          <div style={{ fontSize: "18px", fontWeight: "bold", color: "#fff", display: "flex", alignItems: "center", gap: "8px" }}>
-            <span>⚡</span> EduSphere
-          </div>
-          <div style={{ fontSize: "11px", color: "#4caf50", fontWeight: "bold", textTransform: "uppercase", letterSpacing: "1px", marginTop: "4px" }}>
-            Super Admin Portal
+    <div
+      style={{
+        display: "flex",
+        minHeight: "100vh",
+        backgroundColor: tokens.canvas,
+        fontFamily: "'Segoe UI', Roboto, Tahoma, Geneva, Verdana, sans-serif",
+        transition: "background-color 0.25s ease",
+      }}
+    >
+      <aside style={s.container}>
+        <div style={s.brandBox}>
+          <div style={{ display: "flex", alignItems: "center", gap: "10px" }}>
+            <span style={s.brandBadge}>E</span>
+            <div>
+              <div style={{ fontSize: "1.05rem", fontWeight: 800, color: tokens.textPrimary, lineHeight: 1.1 }}>
+                EduSphere
+              </div>
+              <span style={s.roleTag}>Super Admin</span>
+            </div>
           </div>
           {user && (
-            <div style={{ fontSize: "12px", color: "#bbb", marginTop: "8px", wordBreak: "break-all" }}>
-              👤 {user.email || user.name || "Administrator"}
+            <div
+              style={{
+                fontSize: "0.78rem",
+                color: tokens.textSecondary,
+                marginTop: "10px",
+                padding: "6px 8px",
+                borderRadius: "8px",
+                backgroundColor: tokens.tintSoft,
+                border: `1px solid ${tokens.tintBorder}`,
+                wordBreak: "break-all",
+                fontWeight: 600,
+              }}
+            >
+              {user.email || user.name || "Administrator"}
             </div>
           )}
         </div>
 
         <nav style={{ flex: 1 }}>
           <ul style={{ listStyle: "none", padding: 0, margin: 0 }}>
-            <li style={{ marginBottom: "0.5rem" }}>
+            <li>
               <NavLink
                 to="/superadmin/dashboard"
                 style={({ isActive }) => ({
-                  ...linkStyle,
-                  ...(isActive ? activeStyle : {}),
+                  ...s.link,
+                  ...(isActive ? s.activeLink : {}),
                 })}
               >
-                📊 Control Center
+                Control Center
+              </NavLink>
+            </li>
+            <li>
+              <NavLink
+                to="/superadmin/settings"
+                style={({ isActive }) => ({
+                  ...s.link,
+                  ...(isActive ? s.activeLink : {}),
+                })}
+              >
+                Settings
               </NavLink>
             </li>
           </ul>
         </nav>
 
-        <button 
-          onClick={handleLogout}
-          style={{
-            padding: "10px 16px",
-            backgroundColor: "#d32f2f",
-            color: "#fff",
-            border: "none",
-            borderRadius: "6px",
-            cursor: "pointer",
-            width: "100%",
-            fontWeight: "bold",
-            fontSize: "13px",
-          }}
-        >
+        <button onClick={handleLogout} style={s.logoutBtn}>
           Logout
         </button>
       </aside>
 
-      <main style={{ flex: 1, padding: "2rem", backgroundColor: "#f4f6f8" }}>
+      <main style={{ flex: 1, padding: "1.75rem", backgroundColor: tokens.canvas, minWidth: 0, transition: "background-color 0.25s ease" }}>
         <Outlet />
       </main>
     </div>

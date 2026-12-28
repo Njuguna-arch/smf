@@ -403,7 +403,7 @@ const ManageStudents = () => {
         }}
       >
         <Box>
-          <Typography variant="h4" sx={{ fontWeight: 800, color: "#155809" }}>
+          <Typography variant="h4" sx={{ fontWeight: 800, color: "#0f172a" }}>
             Students
           </Typography>
           <Typography variant="body2" color="text.secondary">
@@ -440,12 +440,12 @@ const ManageStudents = () => {
           sx={{
             px: 3,
             py: 1.2,
-            borderRadius: 2,
+            borderRadius: 2.5,
             fontWeight: 700,
-            background: "linear-gradient(135deg, #155809 0%, #2e7d32 100%)",
-            boxShadow: "0 4px 12px rgba(21,88,9,0.22)",
+            background: "linear-gradient(135deg, #fb923c 0%, #ea580c 100%)",
+            boxShadow: "0 6px 16px rgba(234,88,12,0.25)",
             "&:hover": {
-              background: "linear-gradient(135deg, #0d3d07 0%, #1b5e20 100%)",
+              background: "linear-gradient(135deg, #f97316 0%, #c2410c 100%)",
             },
           }}
         >
@@ -475,25 +475,25 @@ const ManageStudents = () => {
         <StatCard
           label="Total Enrolled"
           value={enrollment.total}
-          color="#155809"
+          gradient="linear-gradient(135deg, #22c55e 0%, #16a34a 100%)"
           icon={<GroupsIcon />}
         />
         <StatCard
           label="Active Grades"
           value={enrollment.activeGradesCount}
-          color="#1565c0"
+          gradient="linear-gradient(135deg, #fb923c 0%, #ea580c 100%)"
           icon={<SchoolIcon />}
         />
         <StatCard
           label="Male Students"
           value={enrollment.male}
-          color="#0277bd"
+          gradient="linear-gradient(135deg, #3b82f6 0%, #6366f1 100%)"
           icon={<MaleIcon />}
         />
         <StatCard
           label="Female Students"
           value={enrollment.female}
-          color="#ad1457"
+          gradient="linear-gradient(135deg, #22d3ee 0%, #0284c7 100%)"
           icon={<FemaleIcon />}
         />
       </Box>
@@ -1094,15 +1094,18 @@ const ManageStudents = () => {
   );
 };
 
-const StatCard = ({ label, value, color, icon }) => (
-  <Paper
-    elevation={0}
+const StatCard = ({ label, value, gradient, icon }) => (
+  <Box
     sx={{
-      p: 2,
-      borderRadius: 2.5,
-      border: "1px solid #e0e0e0",
-      borderTop: `4px solid ${color}`,
-      bgcolor: "#fff",
+      p: 2.25,
+      borderRadius: 3,
+      color: "#fff",
+      background: gradient,
+      boxShadow: "0 8px 20px rgba(15,23,42,0.12)",
+      display: "flex",
+      flexDirection: "column",
+      justifyContent: "space-between",
+      minHeight: 108,
     }}
   >
     <Box
@@ -1113,25 +1116,15 @@ const StatCard = ({ label, value, color, icon }) => (
         mb: 0.5,
       }}
     >
-      <Typography
-        variant="caption"
-        sx={{
-          fontWeight: 700,
-          color: "#546e7a",
-          textTransform: "uppercase",
-          letterSpacing: 0.5,
-        }}
-      >
+      <Typography variant="body2" sx={{ fontWeight: 600, opacity: 0.94 }}>
         {label}
       </Typography>
-      <Box sx={{ color, bgcolor: `${color}15`, p: 0.6, borderRadius: 1.5, display: "flex" }}>
-        {icon}
-      </Box>
+      <Box sx={{ opacity: 0.9, display: "flex" }}>{icon}</Box>
     </Box>
-    <Typography variant="h4" sx={{ fontWeight: 800, color: "#1a202c" }}>
+    <Typography variant="h4" sx={{ fontWeight: 800, color: "#fff", lineHeight: 1.1 }}>
       {value}
     </Typography>
-  </Paper>
+  </Box>
 );
 
 const DetailRow = ({ label, value, capitalize }) => (
